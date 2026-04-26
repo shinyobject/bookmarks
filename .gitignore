@@ -1,0 +1,5 @@
+node_modules
+bun.lock
+client/dist
+styled-system
+data

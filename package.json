@@ -1,0 +1,30 @@
+{
+  "name": "bookmarks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "node scripts/fix-lightningcss.mjs",
+    "dev": "sh ./scripts/run-bun.sh --watch server/index.ts",
+    "dev:client": "vite",
+    "build": "sh ./scripts/run-bun.sh ./node_modules/@pandacss/dev/bin.js codegen && sh ./scripts/run-bun.sh ./node_modules/@pandacss/dev/bin.js cssgen --outfile styled-system/styles.css && vite build",
+    "codegen": "sh ./scripts/run-bun.sh ./node_modules/@pandacss/dev/bin.js codegen && sh ./scripts/run-bun.sh ./node_modules/@pandacss/dev/bin.js cssgen --outfile styled-system/styles.css",
+    "check": "tsc --noEmit",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "react": "latest",
+    "react-dom": "latest"
+  },
+  "devDependencies": {
+    "@pandacss/dev": "latest",
+    "@pandacss/preset-panda": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@vitejs/plugin-react": "^4.2.1",
+    "bun-types": "latest",
+    "lightningcss": "latest",
+    "prettier": "latest",
+    "typescript": "latest",
+    "vite": "^4.5.14"
+  }
+}
